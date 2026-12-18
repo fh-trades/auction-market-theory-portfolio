@@ -2,9 +2,9 @@
 
 **Forman Hossain** · Futures market research · [LinkedIn](https://www.linkedin.com/in/forman-hossain/)
 
-The first chart shows **E-mini S&P 500 futures (ES)** in ATAS. The second shows **E-mini Nasdaq-100 futures (NQ)** in a Python volume profile. Each illustrates a different tool and market.
+**When futures prices revisit a high-volume zone, do they spend more time there than in a comparable price band chosen without volume data?**
 
-The proposed study focuses on **NQ**. When price revisits a high-volume zone, does it spend more time there than in a comparable band chosen without volume data?
+I designed both tools for use across futures markets, including E-mini S&P 500 (ES), E-mini Nasdaq-100 (NQ) and Gold (GC). The first example shows my C# indicator on an **ES chart in ATAS**. The second shows a **Python volume profile for NQ**.
 
 ## ES | E-mini S&P 500 futures in ATAS
 
@@ -24,9 +24,9 @@ In this NQ example, longer bars indicate more estimated volume. The peak sits ne
 
 Five-minute bars summarize trades across a range of prices. The profile is therefore an estimate of how volume was distributed within each bar.
 
-## Proposed study of price persistence in NQ futures
+## Proposed study of price persistence across futures markets
 
-I would compare NQ entries into high-volume zones with entries into matched bands in the same market. The ES chart above illustrates the indicator only. A wider band gives price more room to stay inside, and a quiet period may produce more closes inside any band. I would address both effects before attributing a difference to volume.
+I would run the comparison separately for each futures market. For example, I would match an ES revisit with another ES entry, then repeat the analysis independently for NQ and GC. This would let me check whether the pattern holds across markets or depends on the contract. A wider band gives price more room to stay inside, and a quiet period may produce more closes inside any band. I would address both effects before attributing a difference to volume.
 
 | Design choice | Proposed approach |
 | --- | --- |
