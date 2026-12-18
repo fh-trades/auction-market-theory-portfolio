@@ -2,33 +2,31 @@
 
 **Forman Hossain** · Futures market research · [LinkedIn](https://www.linkedin.com/in/forman-hossain/)
 
-**When Nasdaq futures revisit a price range where trading was heavy, do they spend more time there than in a comparable range chosen without volume data?**
+The first chart shows **E-mini S&P 500 futures (ES)** in ATAS. The second shows **E-mini Nasdaq-100 futures (NQ)** in a Python volume profile. Each illustrates a different tool and market.
 
-I built two tools to study this question. A Python prototype estimates where trading concentrated during the previous session. A C# indicator for ATAS shows how live prices move relative to daily and weekly volume zones.
+The proposed study focuses on **NQ**. When price revisits a high-volume zone, does it spend more time there than in a comparable band chosen without volume data?
 
-The charts below show what the tools can measure. The proposed study below would test whether prior volume helps explain how long price stays in a zone.
+## ES | E-mini S&P 500 futures in ATAS
 
-## Reading a live market revisit
+![ES futures in ATAS with price inside a shaded prior-day band and weekly reference levels above it](atas-prior-day-band.png)
 
-![ATAS chart with the current price inside a shaded prior-day band and weekly reference levels above it](atas-prior-day-band.png)
-
-In this ATAS snapshot, the broader market bias reads **bearish**, yet the current price is **inside the prior-day band from 7,304.88 to 7,345.13**. Those observations answer different questions. The bias describes direction. The band shows where the market is trading relative to earlier activity.
+I built a C# indicator for ATAS to track live prices against daily and weekly volume zones. In this ES snapshot, the broader market bias reads **bearish**, yet the current price is **inside the prior-day band from 7,304.88 to 7,345.13**. Those observations answer different questions. The bias describes direction. The band shows where the market is trading relative to earlier activity.
 
 The indicator updates as price moves above, inside or below the band. For a market review, I can use those changes to distinguish a brief crossing from a sustained return. A single snapshot cannot tell me which will follow.
 
-## Estimating where volume concentrated
+## NQ | E-mini Nasdaq-100 futures volume profile in Python
 
-![Nasdaq futures volume profile with the longest horizontal bars near the top of the session range and a peak at 26,830.29](nasdaq-profile.png)
+![NQ futures volume profile with the longest horizontal bars near the top of the session range and a peak at 26,830.29](nasdaq-profile.png)
 
 I built **Auction Context Engine**, the earlier Python prototype, to estimate volume by price from five-minute bars and classify the shape of each session’s profile.
 
-In this Nasdaq example, longer bars indicate more estimated volume. The peak sits near the upper end of the range at **26,830.29**, while the displayed price is **26,825.50**. That puts price 4.79 points below the estimated peak. The chart gives a reference level for tracking a return, while the likelihood of a return remains an open question.
+In this NQ example, longer bars indicate more estimated volume. The peak sits near the upper end of the range at **26,830.29**, while the displayed price is **26,825.50**. That puts price 4.79 points below the estimated peak. The chart gives a reference level for tracking a return, while the likelihood of a return remains an open question.
 
-Five-minute bars summarize trades across a range of prices. The profile is therefore an estimate of how volume was distributed within each bar. The two charts show separate examples.
+Five-minute bars summarize trades across a range of prices. The profile is therefore an estimate of how volume was distributed within each bar.
 
-## Proposed study of price persistence
+## Proposed study of price persistence in NQ futures
 
-The central challenge is choosing a fair comparison. A wider band gives price more room to stay inside, and a quiet period may produce more closes inside any band. I would address both effects before attributing a difference to volume.
+I would compare NQ entries into high-volume zones with entries into matched bands in the same market. The ES chart above illustrates the indicator only. A wider band gives price more room to stay inside, and a quiet period may produce more closes inside any band. I would address both effects before attributing a difference to volume.
 
 | Design choice | Proposed approach |
 | --- | --- |
