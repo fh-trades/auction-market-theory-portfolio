@@ -28,6 +28,10 @@ Five-minute bars summarize trades across a range of prices. The profile is there
 
 **When price returns to a volume zone, do simulated outcomes vary by time of day?** I built AMT Order Flow Entry in C# for ATAS to study this question on five-minute E-mini Nasdaq-100 futures (NQ) charts. The earlier indicator maps volume zones. This one tracks what happens after price returns to a zone and meets the criteria for an accepted retest.
 
+![Five-minute NQ chart with a green L AMT hold marker at the prior day’s value area high](amt-retest.png)
+
+*The green “L AMT hold” marker shows a long retest near the prior day’s value area high. This historical example illustrates how the indicator labels a setup.*
+
 Across **61 sessions**, I recorded **69 simulated retest trades**. I grouped each trade by the time it opened, even if it closed in another window.
 
 | Entry window (Eastern time) | Simulated trades |
