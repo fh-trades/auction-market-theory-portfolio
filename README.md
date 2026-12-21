@@ -24,6 +24,23 @@ In this NQ example, longer bars indicate more estimated volume. The peak sits ne
 
 Five-minute bars summarize trades across a range of prices. The profile is therefore an estimate of how volume was distributed within each bar.
 
+## AMT Order Flow Entry
+
+**When price returns to a volume zone, do simulated outcomes vary by time of day?** I built AMT Order Flow Entry in C# for ATAS to study this question on five-minute E-mini Nasdaq-100 futures (NQ) charts. The earlier indicator maps volume zones. This one tracks what happens after price returns to a zone and meets the criteria for an accepted retest.
+
+Across **61 sessions**, I recorded **69 simulated retest trades**. I grouped each trade by the time it opened, even if it closed in another window.
+
+| Entry window (Eastern time) | Simulated trades |
+| --- | ---: |
+| 8:30 p.m. to 8:00 a.m. | 35 |
+| 9:30 a.m. to 3:30 p.m. | 21 |
+| All other times | 13 |
+| **Total** | **69** |
+
+Just over half of the entries occurred overnight. That window covers more hours than the daytime window, so the raw counts alone cannot tell us when retests were more frequent per hour.
+
+I compared three exit targets using the same 69 entries. The simulation excludes commissions and slippage. A follow-up study could test whether differences across time windows persist on a separate sample after trading costs.
+
 ## Proposed study of price persistence across futures markets
 
 I would run the comparison separately for each futures market. For example, I would match an ES revisit with another ES entry, then repeat the analysis independently for NQ and GC. This would let me check whether the pattern holds across markets or depends on the contract. A wider band gives price more room to stay inside, and a quiet period may produce more closes inside any band. I would address both effects before attributing a difference to volume.
